@@ -4,6 +4,10 @@ import type { ToastProps, ToastType } from '../Toast.types'
 export const useToast = () => {
   const [toasts, setToasts] = useState<ToastProps[]>([])
 
+  const removeToast = useCallback((id: string) => {
+    setToasts(prev => prev.filter(toast => toast.id !== id))
+  }, [])
+
   const addToast = useCallback(
     (type: ToastType, message: string, duration: number = 3000) => {
       const id = `toast-${Date.now()}-${Math.random()}`
@@ -23,12 +27,8 @@ export const useToast = () => {
         }, duration)
       }
     },
-    []
+    [removeToast]
   )
-
-  const removeToast = useCallback((id: string) => {
-    setToasts(prev => prev.filter(toast => toast.id !== id))
-  }, [])
 
   return {
     toasts,
